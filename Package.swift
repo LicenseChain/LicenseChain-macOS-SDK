@@ -27,5 +27,10 @@ let package = Package(
             ],
             path: "Sources"
         ),
+        .testTarget(
+            name: "LicenseChainTests",
+            dependencies: ["LicenseChain"],
+            path: "Tests"
+        ),
     ]
 )

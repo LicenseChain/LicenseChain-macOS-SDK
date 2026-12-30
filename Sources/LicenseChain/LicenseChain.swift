@@ -66,6 +66,34 @@ public class LicenseChain {
         return try await makeRequestDictionary(method: "POST", endpoint: "/licenses/verify", body: request)
     }
 
+    /// Bind this device with POST /licenses/activate. Retrying the same key and device returns the same activationToken.
+    public func activate(licenseKey: String, hwuid: String? = nil, label: String? = nil) async throws -> [String: Any] {
+        guard !licenseKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            throw LicenseChainError.validationError("license_key cannot be empty")
+        }
+        var request: [String: String] = ["key": licenseKey]
+        request["hwuid"] = (hwuid?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false) ? hwuid!.trimmingCharacters(in: .whitespacesAndNewlines) : defaultHWUID()
+        if let label, !label.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            request["label"] = label.trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        return try await makeRequestDictionary(method: "POST", endpoint: "/licenses/activate", body: request)
+    }
+
+    /// Release a device activated by activate(), using its activationToken.
+    public func deactivate(licenseKey: String, activationToken: String, hwuid: String? = nil) async throws -> [String: Any] {
+        guard !licenseKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            throw LicenseChainError.validationError("license_key cannot be empty")
+        }
+        guard !activationToken.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            throw LicenseChainError.validationError("activation_token cannot be empty")
+        }
+        var request: [String: String] = ["key": licenseKey, "activationToken": activationToken]
+        if let hwuid, !hwuid.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            request["hwuid"] = hwuid.trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        return try await makeRequestDictionary(method: "POST", endpoint: "/licenses/deactivate", body: request)
+    }
+
     public func listUserLicenses(userId: String, page: Int = 1, limit: Int = 10) async throws -> LicenseListResponse {
         let params: [String: Any] = ["user_id": userId, "page": page, "limit": limit]
         return try await makeRequest(method: "GET", endpoint: "/licenses", queryParams: params)

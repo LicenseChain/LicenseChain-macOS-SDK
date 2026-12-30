@@ -278,6 +278,12 @@ func getCurrentUser() async throws -> User
 // Validate a license
 func validateLicense(_ licenseKey: String) async throws -> License
 
+// Bind this device before verify when the product requires explicit activation
+func activate(licenseKey: String, hwuid: String? = nil, label: String? = nil) async throws -> [String: Any]
+
+// Release a device activated by activate(), using its activationToken
+func deactivate(licenseKey: String, activationToken: String, hwuid: String? = nil) async throws -> [String: Any]
+
 // Get user's licenses
 func getUserLicenses() async throws -> [License]
 
