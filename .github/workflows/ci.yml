@@ -11,3 +11,5 @@ jobs:
     - uses: actions/checkout@v7
     - name: Swift build
       run: swift build
+    - name: Run activation helper check
+      run: swift test --filter ActivationHelpersTests
