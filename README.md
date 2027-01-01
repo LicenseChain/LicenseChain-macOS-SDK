@@ -26,7 +26,7 @@ Official macOS SDK for LicenseChain - Secure license management for macOS applic
 Add to your `Podfile`:
 
 ```ruby
-pod 'LicenseChainmacOS', '~> 1.0.4'
+pod 'LicenseChainmacOS', '~> 1.0.3'
 ```
 
 Then run:
@@ -34,6 +34,8 @@ Then run:
 ```bash
 pod install
 ```
+
+CocoaPods `LicenseChainmacOS` is **1.0.3**. The activate and deactivate helpers are in [GitHub v1.0.4](https://github.com/LicenseChain/LicenseChain-macOS-SDK/releases/tag/v1.0.4) until CocoaPods has 1.0.4.
 
 ### Method 2: Swift Package Manager
 
