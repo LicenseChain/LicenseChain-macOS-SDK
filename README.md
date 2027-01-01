@@ -26,7 +26,7 @@ Official macOS SDK for LicenseChain - Secure license management for macOS applic
 Add to your `Podfile`:
 
 ```ruby
-pod 'LicenseChainmacOS', '~> 1.0.3'
+pod 'LicenseChainmacOS', '~> 1.0.4'
 ```
 
 Then run:
